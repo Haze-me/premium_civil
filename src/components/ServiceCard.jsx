@@ -1,5 +1,5 @@
+import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
-import NavAnchor from './NavAnchor';
 
 export default function ServiceCard({ service, index }) {
   const Icon = service.icon;
@@ -19,13 +19,13 @@ export default function ServiceCard({ service, index }) {
         {service.description}
       </p>
       {/* The pseudo-element makes the whole card clickable. */}
-      <NavAnchor
-        to="contact"
+      <Link
+        to={`/services#${service.slug}`}
         className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-navy-950 transition-colors after:absolute after:inset-0 group-focus-within:text-gold-300 group-hover:text-gold-300"
       >
-        Enquire<span className="sr-only"> about {service.title}</span>
+        Learn more<span className="sr-only"> about {service.title}</span>
         <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </NavAnchor>
+      </Link>
     </article>
   );
 }

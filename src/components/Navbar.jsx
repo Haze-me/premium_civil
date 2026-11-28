@@ -1,28 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router';
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import Logo from './Logo';
-import NavAnchor from './NavAnchor';
 import { navLinks } from '../data/site';
-import { scrollToSection } from '../hooks/scrollToSection';
 
-export default function Navbar({ active, scrolled, onMenuChange }) {
+export default function Navbar({ scrolled, onMenuChange }) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
-  // Section to scroll to once the menu has closed and the page can scroll again.
-  const pending = useRef(null);
+  const { key } = useLocation();
+  const [lastKey, setLastKey] = useState(key);
   const solid = scrolled && !open;
+
+  // Any navigation, including the browser's back button, closes the menu.
+  if (key !== lastKey) {
+    setLastKey(key);
+    setOpen(false);
+  }
 
   useEffect(() => {
     onMenuChange(open);
-    if (!open) {
-      if (pending.current) {
-        const id = pending.current;
-        pending.current = null;
-        requestAnimationFrame(() => scrollToSection(id));
-      }
-      return undefined;
-    }
+    if (!open) return undefined;
     document.body.style.overflow = 'hidden';
     const onKey = (event) => {
       if (event.key === 'Escape') {
@@ -41,10 +39,7 @@ export default function Navbar({ active, scrolled, onMenuChange }) {
     };
   }, [open, onMenuChange]);
 
-  const goFromMenu = (id) => {
-    pending.current = id;
-    setOpen(false);
-  };
+  const close = () => setOpen(false);
 
   return (
     <header
@@ -53,35 +48,34 @@ export default function Navbar({ active, scrolled, onMenuChange }) {
       }`}
     >
       <div className={`container-x relative z-10 flex items-center justify-between gap-6 transition-[height] duration-300 ${solid ? 'h-[4.5rem]' : 'h-[5.5rem]'}`}>
-        <NavAnchor to="home" aria-label="Apex Engineering & Construction, back to top" onNavigate={open ? goFromMenu : undefined}>
+        <Link to="/" onClick={close} aria-label="Apex Engineering & Construction, home">
           <Logo tone={solid ? 'dark' : 'light'} />
-        </NavAnchor>
+        </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-8">
-            {navLinks.map((link) => {
-              const current = active === link.id;
-              return (
-                <li key={link.id}>
-                  <NavAnchor
-                    to={link.id}
-                    aria-current={current ? 'true' : undefined}
-                    className={`relative block py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-gold-400 after:transition-transform after:duration-300 ${
-                      current ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
-                    } ${solid ? 'text-navy-950' : 'text-white'}`}
-                  >
-                    {link.label}
-                  </NavAnchor>
-                </li>
-              );
-            })}
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <NavLink
+                  to={link.to}
+                  end={link.to === '/'}
+                  className={({ isActive }) =>
+                    `relative block py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-gold-400 after:transition-transform after:duration-300 ${
+                      isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
+                    } ${solid ? 'text-navy-950' : 'text-white'}`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
         </nav>
 
         <div className="flex items-center gap-3">
-          <NavAnchor to="contact" className={`btn hidden !min-h-11 !px-5 !py-2.5 sm:inline-flex ${solid ? 'btn-navy' : 'btn-gold'} ${open ? '!hidden' : ''}`}>
+          <Link to="/contact" className={`btn hidden !min-h-11 !px-5 !py-2.5 sm:inline-flex ${solid ? 'btn-navy' : 'btn-gold'} ${open ? '!hidden' : ''}`}>
             Request a Consultation
-          </NavAnchor>
+          </Link>
           <button
             ref={toggleRef}
             type="button"
@@ -113,29 +107,29 @@ export default function Navbar({ active, scrolled, onMenuChange }) {
               <ul>
                 {navLinks.map((link, index) => (
                   <m.li
-                    key={link.id}
+                    key={link.to}
                     className="border-b border-white/10"
                     initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 + index * 0.045 }}
                   >
-                    <NavAnchor
-                      to={link.id}
-                      onNavigate={goFromMenu}
-                      aria-current={active === link.id ? 'true' : undefined}
-                      className={`flex items-center justify-between py-4 font-display text-2xl font-semibold ${
-                        active === link.id ? 'text-gold-300' : 'text-white'
-                      }`}
+                    <NavLink
+                      to={link.to}
+                      end={link.to === '/'}
+                      onClick={close}
+                      className={({ isActive }) =>
+                        `flex items-center justify-between py-4 font-display text-2xl font-semibold ${isActive ? 'text-gold-300' : 'text-white'}`
+                      }
                     >
                       {link.label}
                       <ArrowRight aria-hidden="true" className="size-5 opacity-50" />
-                    </NavAnchor>
+                    </NavLink>
                   </m.li>
                 ))}
               </ul>
-              <NavAnchor to="contact" onNavigate={goFromMenu} className="btn btn-gold mt-8 w-full">
+              <Link to="/contact" onClick={close} className="btn btn-gold mt-8 w-full">
                 Request a Consultation <ArrowRight aria-hidden="true" />
-              </NavAnchor>
+              </Link>
             </div>
           </m.nav>
         )}

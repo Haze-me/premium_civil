@@ -23,6 +23,60 @@ export const images = {
     id: 'photo-1600965581129-eef8a214ec9d',
     alt: 'Welder working on a structural steel frame in warm evening light',
   },
+  safety: {
+    id: 'photo-1694521787162-5373b598945c',
+    alt: 'Construction workers in safety gear fixing column reinforcement on a concrete slab',
+  },
+
+  // Inner page banners
+  aboutBanner: {
+    id: 'photo-1706581324170-d847716c4512',
+    alt: 'Wide view of an active construction site with a tower crane',
+  },
+  servicesBanner: {
+    id: 'photo-1718635753137-1cef790cbd44',
+    alt: 'Aerial view of road bridges crossing at an interchange',
+  },
+  projectsBanner: {
+    id: 'photo-1637393932938-b9c209e67d5c',
+    alt: 'Facade of a long modern building with vertical fins',
+  },
+  approachBanner: {
+    id: 'photo-1608303588026-884930af2559',
+    alt: 'Two professionals reviewing architectural drawings on a desk',
+  },
+  contactBanner: {
+    id: 'photo-1707823942892-3316eeb091a0',
+    alt: 'Modern glass office building against a pale sky',
+  },
+
+  // Services
+  earthworks: {
+    id: 'photo-1575281923032-f40d94ef6160',
+    alt: 'Excavator loading a dump truck during earthworks on a development site',
+  },
+  buildingWorks: {
+    id: 'photo-1759044814269-f7ba07c97b5a',
+    alt: 'Tall building under construction with a tower crane',
+  },
+  steelFrame: {
+    id: 'photo-1527335988388-b40ee248d80c',
+    alt: 'Multi-storey structural steel frame being erected by tower cranes',
+  },
+  viaducts: {
+    id: 'photo-1510410493114-38f0a17d66ef',
+    alt: 'Aerial view of three road bridges crossing open water',
+  },
+  planning: {
+    id: 'photo-1716037991590-c975184b37df',
+    alt: 'Engineer in a white hard hat checking a drawing',
+  },
+  network: {
+    id: 'photo-1520594923568-1b5d82587f86',
+    alt: 'Aerial view of a large network of interconnected elevated roads',
+  },
+
+  // Project concepts
   commercial: {
     id: 'photo-1602150137620-510810591dff',
     alt: 'Curved glass facade of a modern commercial building',

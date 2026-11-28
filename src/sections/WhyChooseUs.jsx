@@ -15,7 +15,7 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <section id="why-us" aria-labelledby="why-title" className="py-20 sm:py-28 lg:py-36">
+    <section aria-labelledby="why-title" className="py-20 sm:py-28 lg:py-36">
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <SectionHeading id="why-title" eyebrow="Why Choose Us" title="Built on Precision. Driven by Excellence.">

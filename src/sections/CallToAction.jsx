@@ -1,7 +1,7 @@
+import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import SmartImage from '../components/SmartImage';
 import Reveal from '../components/Reveal';
-import NavAnchor from '../components/NavAnchor';
 import { images } from '../data/images';
 
 export default function CallToAction() {
@@ -18,9 +18,9 @@ export default function CallToAction() {
             Let&rsquo;s discuss your next construction or infrastructure project and explore how the right engineering
             expertise can bring it to life.
           </p>
-          <NavAnchor to="contact" className="btn btn-gold mt-9">
+          <Link to="/contact" className="btn btn-gold mt-9">
             Start a Conversation <ArrowRight aria-hidden="true" />
-          </NavAnchor>
+          </Link>
         </Reveal>
       </div>
     </section>

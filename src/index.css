@@ -25,8 +25,9 @@
 }
 
 @layer base {
+  /* No global smooth scrolling: a new page must start at the top instantly.
+     Jumps within a page ask for it themselves (see hooks/smoothScroll.js). */
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -42,7 +43,6 @@
   p { text-wrap: pretty; }
 
   section[id] { scroll-margin-top: 4.5rem; }
-  #home { scroll-margin-top: 0; }
 
   ::selection { background: var(--color-gold-400); color: var(--color-navy-950); }
 
@@ -101,7 +101,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -29,21 +29,16 @@ function Field({ name, label, error, className = '', children }) {
  * Front-end only. Nothing is sent or stored, and the success screen says so.
  * To go live, call your form service where `setSent(true)` is.
  */
-export default function ContactForm({ preset }) {
-  const [values, setValues] = useState(emptyContact);
+export default function ContactForm({ projectType }) {
+  // "Discuss a similar project" arrives with the project type already chosen.
+  const [values, setValues] = useState(() => ({
+    ...emptyContact,
+    projectType: projectTypes.includes(projectType) ? projectType : '',
+  }));
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
-  const [appliedPreset, setAppliedPreset] = useState(null);
   const formRef = useRef(null);
   const successRef = useRef(null);
-
-  // "Discuss a similar project" preselects the project type.
-  if (preset && preset !== appliedPreset) {
-    setAppliedPreset(preset);
-    setValues((current) => ({ ...current, projectType: preset.type }));
-    setErrors((current) => ({ ...current, projectType: undefined }));
-    setSent(false);
-  }
 
   useEffect(() => {
     if (sent) successRef.current?.focus({ preventScroll: true });

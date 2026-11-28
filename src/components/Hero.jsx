@@ -1,7 +1,7 @@
+import { Link } from 'react-router';
 import { m, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import SmartImage from './SmartImage';
-import NavAnchor from './NavAnchor';
 import { images } from '../data/images';
 
 const rise = (delay) => ({
@@ -42,12 +42,12 @@ export default function Hero() {
             infrastructure built to last.
           </m.p>
           <m.div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4" {...rise(0.4)}>
-            <NavAnchor to="projects" className="btn btn-gold">
+            <Link to="/projects" className="btn btn-gold">
               Explore Our Projects <ArrowRight aria-hidden="true" />
-            </NavAnchor>
-            <NavAnchor to="contact" className="btn btn-outline-light">
+            </Link>
+            <Link to="/contact" className="btn btn-outline-light">
               Discuss Your Project <ArrowRight aria-hidden="true" />
-            </NavAnchor>
+            </Link>
           </m.div>
         </div>
       </div>

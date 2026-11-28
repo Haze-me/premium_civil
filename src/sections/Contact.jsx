@@ -13,12 +13,12 @@ const details = [
   { icon: Clock, label: 'Hours', value: site.contact.hours },
 ];
 
-export default function Contact({ preset }) {
+export default function Contact({ projectType }) {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-concrete-100 py-20 sm:py-28 lg:py-36">
+    <section aria-labelledby="enquiry-title" className="bg-concrete-100 py-20 sm:py-28">
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <SectionHeading id="contact-title" eyebrow="Contact" title="Let’s talk about your project">
+          <SectionHeading id="enquiry-title" eyebrow="Get In Touch" title="Let’s talk about your project">
             Share a few details and the engineering conversation can start with the right information.
           </SectionHeading>
 
@@ -48,7 +48,7 @@ export default function Contact({ preset }) {
 
         <Reveal delay={0.15} className="lg:col-span-7">
           <div className="border-t-4 border-gold-400 bg-white p-6 shadow-[0_30px_60px_-30px_rgb(7_20_39/0.3)] sm:p-10">
-            <ContactForm preset={preset} />
+            <ContactForm projectType={projectType} />
           </div>
         </Reveal>
       </div>

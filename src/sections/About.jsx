@@ -1,9 +1,9 @@
+import { Link } from 'react-router';
 import { ArrowRight, BadgeCheck, HardHat, ListChecks } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import SmartImage from '../components/SmartImage';
 import Reveal from '../components/Reveal';
 import Counter from '../components/Counter';
-import NavAnchor from '../components/NavAnchor';
 import { images } from '../data/images';
 import { services } from '../data/services';
 import { stages } from '../data/process';
@@ -14,11 +14,12 @@ const commitments = [
   { icon: ListChecks, title: 'Professional execution', text: 'Clear programmes, named responsibilities and regular reporting that keeps clients informed.' },
 ];
 
-export default function About() {
+/** `full` is the About page; otherwise it is the shorter home page introduction. */
+export default function About({ full = false }) {
   return (
-    <section id="about" aria-labelledby="about-title" className="overflow-hidden py-20 sm:py-28 lg:py-36">
+    <section aria-labelledby="intro-title" className="overflow-hidden py-20 sm:py-28 lg:py-36">
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="relative pb-14 sm:pb-20 lg:col-span-6">
+        <Reveal className="relative self-start pb-14 sm:pb-20 lg:col-span-6">
           <div aria-hidden="true" className="absolute -left-3 -top-3 h-40 w-40 bg-gold-400 sm:-left-5 sm:-top-5" />
           <SmartImage image={images.aboutMain} sizes="(min-width:1024px) 45vw, 100vw" className="aspect-[4/5] w-[88%]" />
           <SmartImage
@@ -29,10 +30,24 @@ export default function About() {
         </Reveal>
 
         <div className="lg:col-span-6 lg:pl-8">
-          <SectionHeading id="about-title" eyebrow="About Us" title="Building Beyond Expectations">
+          <SectionHeading id="intro-title" eyebrow={full ? 'Who We Are' : 'About Us'} title="Building Beyond Expectations">
             Apex Engineering &amp; Construction is a demonstration engineering company focused on delivering quality
             construction and infrastructure solutions for public and private clients.
           </SectionHeading>
+
+          {full && (
+            <Reveal className="mt-5 space-y-5 leading-relaxed">
+              <p>
+                The idea behind the company is simple: engineering and construction should not work in isolation. When
+                the people who plan, design and build share the same information, problems can be found on paper,
+                where they are far easier to solve than on site.
+              </p>
+              <p>
+                That means asking careful questions at the start, being open about risk and cost, and treating safety
+                and quality as part of the work itself, from the first site visit to handover.
+              </p>
+            </Reveal>
+          )}
 
           <Reveal delay={0.1}>
             <blockquote className="mt-8 border-l-2 border-gold-400 pl-6">
@@ -69,9 +84,9 @@ export default function About() {
                 </div>
               ))}
             </dl>
-            <NavAnchor to="approach" className="btn btn-navy">
-              How We Work <ArrowRight aria-hidden="true" />
-            </NavAnchor>
+            <Link to={full ? '/approach' : '/about'} className="btn btn-navy">
+              {full ? 'How We Work' : 'More About Us'} <ArrowRight aria-hidden="true" />
+            </Link>
           </Reveal>
         </div>
       </div>

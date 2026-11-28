@@ -6,18 +6,19 @@ export const site = {
   name: 'Apex Engineering & Construction',
   shortName: 'APEX',
   descriptor: 'Engineering & Construction',
+  url: 'https://civil.hazetech.online',
 
   contact: {
     // `.example` is a reserved domain, so this address cannot belong to anyone.
-    email: 'info@apex-demo.example',
-    phone: '+234 000 000 0000',
+    email: 'hello@hazetech.online',
+    phone: '+234 703 568 6422',
     address: 'Your office address, Lagos, Nigeria',
     hours: 'Monday to Friday, 8:00am to 5:00pm (WAT)',
   },
 
   whatsapp: {
     // International format, digits only, e.g. 2348012345678.
-    number: '2340000000000',
+    number: '2347035686422',
     message: 'Hello, I would like to discuss an engineering project.',
   },
 
@@ -35,10 +36,10 @@ export const site = {
 export const whatsappUrl = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`;
 
 export const navLinks = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About Us' },
-  { id: 'services', label: 'Services' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'approach', label: 'Our Approach' },
-  { id: 'contact', label: 'Contact' },
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About Us' },
+  { to: '/services', label: 'Services' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/approach', label: 'Our Approach' },
+  { to: '/contact', label: 'Contact' },
 ];

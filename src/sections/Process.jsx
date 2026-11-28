@@ -12,9 +12,9 @@ export default function Process() {
   const fill = reduced ? 1 : progress;
 
   return (
-    <section id="approach" aria-labelledby="approach-title" className="blueprint-grid bg-navy-900 py-20 sm:py-28 lg:py-36">
+    <section aria-labelledby="stages-title" className="blueprint-grid bg-navy-900 py-20 sm:py-28 lg:py-36">
       <div className="container-x">
-        <SectionHeading id="approach-title" tone="dark" eyebrow="Our Approach" title="A clear path from first conversation to handover">
+        <SectionHeading id="stages-title" tone="dark" eyebrow="Four Stages" title="A clear path from first conversation to handover">
           Four connected stages, each with defined outputs, so you always know where your project stands.
         </SectionHeading>
 

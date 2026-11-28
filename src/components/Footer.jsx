@@ -1,5 +1,5 @@
+import { Link } from 'react-router';
 import Logo from './Logo';
-import NavAnchor from './NavAnchor';
 import { navLinks, site } from '../data/site';
 import { services } from '../data/services';
 
@@ -38,7 +38,7 @@ export default function Footer() {
           <h2 className={headingClass}>Quick Links</h2>
           <ul className="mt-5">
             {navLinks.map((link) => (
-              <li key={link.id}><NavAnchor to={link.id} className={linkClass}>{link.label}</NavAnchor></li>
+              <li key={link.to}><Link to={link.to} className={linkClass}>{link.label}</Link></li>
             ))}
           </ul>
         </nav>
@@ -47,7 +47,7 @@ export default function Footer() {
           <h2 className={headingClass}>Services</h2>
           <ul className="mt-5">
             {services.map((service) => (
-              <li key={service.title}><NavAnchor to="services" className={linkClass}>{service.title}</NavAnchor></li>
+              <li key={service.slug}><Link to={`/services#${service.slug}`} className={linkClass}>{service.title}</Link></li>
             ))}
           </ul>
         </div>

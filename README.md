@@ -4,8 +4,11 @@ Demonstration website for a **fictional** civil engineering company.
 Website concept by [HazeTech Automation](https://hazetech.online).
 Production address: https://civil.hazetech.online
 
-React, Vite, JavaScript, Tailwind CSS 4, Framer Motion and Lucide icons.
-One page, no backend, no router.
+React, Vite, JavaScript, Tailwind CSS 4, Framer Motion, React Router and Lucide icons.
+No backend.
+
+Pages: `/`, `/about`, `/services`, `/projects`, `/projects/<id>` (one per concept),
+`/approach`, `/contact`, plus a not-found screen. Routes are listed in `src/App.jsx`.
 
 ## Run it
 
@@ -36,7 +39,8 @@ npm run preview
 | To change | File |
 |---|---|
 | Phone, email, address, WhatsApp number and message, social links, credit | `src/data/site.js` |
-| Services | `src/data/services.js` |
+| Services and their page details | `src/data/services.js` |
+| Mission, values, safety and quality lists, FAQs, next steps | `src/data/company.js` |
 | Project concepts and the form's project types | `src/data/projects.js` |
 | Process stages | `src/data/process.js` |
 | Photographs and their descriptions | `src/data/images.js` |
@@ -72,8 +76,15 @@ npm run preview
    (`vercel.json` already sets these.) No environment variables are needed.
 4. Click **Deploy** and test the temporary `*.vercel.app` address.
 
-No SPA rewrite is configured: the site is a single page using `#section` links.
-Add one only if a router is introduced.
+`vercel.json` rewrites every address to `index.html`, so opening or refreshing a page such as
+`/about` works. A mistyped address shows the site's own not-found screen (marked `noindex`,
+though the server still answers with status 200).
+
+Tab titles and descriptions change per page (`src/hooks/usePageMeta.js`). Link previews in apps
+such as WhatsApp do not run JavaScript, so they show the home page's title and picture for every
+page. Per-page previews would need pre-rendering.
+
+When you add a page or project, add its address to `public/sitemap.xml`.
 
 ## Connect civil.hazetech.online
 
@@ -92,13 +103,14 @@ Add one only if a router is introduced.
 
 - Everything is illustrative: the company, the six projects and the contact details.
   Replace them with verified information, and only then remove the disclosures
-  (Projects section, project popup, footer, contact section, form).
+  (project pages, footer, contact section, form). Also check the mission, values, safety, quality
+  and process wording against what the real company actually does.
 - The form **sends nothing**. Connect a form service or API in
   `src/components/ContactForm.jsx`, then rewrite its success and helper text,
   and add a privacy notice.
 - Photographs come from Unsplash (https://unsplash.com/license) and load from its
   CDN. They are representative stock images, not the company's work. For a client
   site, use their own photographs, saved in `public/`.
-- Update the domain in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+- Update the domain in `index.html`, `src/data/site.js`, `src/hooks/usePageMeta.js` titles, `public/robots.txt` and `public/sitemap.xml`.
 - To keep the fictional demo out of search results, add
   `<meta name="robots" content="noindex">` to `index.html`.
